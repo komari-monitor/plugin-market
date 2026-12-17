@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-05T20:55:59.143Z",
+  "updated_at": "2026-12-17T09:26:54.887Z",
   "plugins": [
     {
       "name": "自定义后台路径",
@@ -283,6 +283,24 @@
       "download": "https://github.com/Connor3773/Komari_GFW/releases/download/v0.1.9/komari-gfw-0.1.9.zip",
       "sha256": "51f9724a35de0ec23a8b905c68c2b5b687696ff7a2e0472c776c1e200531f798",
       "category": "monitoring"
+    },
+    {
+      "name": {
+        "zh_CN": "Komari MCP 服务端授权",
+        "en": "Komari MCP Server Auth"
+      },
+      "short": "komari-mcp",
+      "description": {
+        "zh_CN": "原生 Streamable HTTP MCP 服务端插件：在 Komari 后台统一管理专用令牌、监控查看范围、可操作节点与 3 项操作权限（远程命令/文件读取/文件管理），支持 8 GiB 大文件流式传输与审计日志。",
+        "en": "Native Streamable HTTP MCP plugin for Komari with centralized tokens, monitor visibility, operable node scoping, 3 action permissions (exec/file read/file write), audit logs, and 8 GiB streaming transfer."
+      },
+      "version": "4.0.5",
+      "author": "Komari MCP",
+      "komari": ">=1.6.0",
+      "url": "https://github.com/354770288/komari-mcp",
+      "download": "https://github.com/354770288/komari-mcp/releases/download/v4.0.5/komari-mcp-4.0.5.zip",
+      "sha256": "0d04de12a475b2b81d58ffeb45998b8755c2c5c1cb4d9d5c59d36af5649f45ee",
+      "category": "utility"
     },
     {
       "name": {
