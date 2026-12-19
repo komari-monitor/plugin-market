@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-05T20:55:59.143Z",
+  "updated_at": "2026-12-19T09:18:04.411Z",
   "plugins": [
     {
       "name": "自定义后台路径",
@@ -471,6 +471,26 @@
       "url": "https://github.com/Akizon77/komari-notification-plugins",
       "download": "https://github.com/Akizon77/komari-notification-plugins/releases/download/v1.0.0/serverchanturbo-notification-plugin.zip",
       "sha256": "edd852691de0dcf10ae09fbda7ae061690bf89e1159bea757f1e7d1bec3d048a"
+    },
+    {
+      "name": {
+        "zh_CN": "SmokePing 烟雾监控",
+        "zh-CN": "SmokePing 烟雾监控",
+        "en": "SmokePing Monitor"
+      },
+      "short": "smokeping",
+      "description": {
+        "zh_CN": "对齐原版 SmokePing 的 20 连发延迟抖动与丢包监控：支持 ICMPv4/ICMPv6/TCP/HTTP 突发采样、3h/30h/10d/400d 多级 RRA 归档与经典烟雾图可视化。",
+        "zh-CN": "对齐原版 SmokePing 的 20 连发延迟抖动与丢包监控：支持 ICMPv4/ICMPv6/TCP/HTTP 突发采样、3h/30h/10d/400d 多级 RRA 归档与经典烟雾图可视化。",
+        "en": "SmokePing-compatible latency & packet loss monitor for Komari: 20-ping burst probing, multi-tier 400-day RRA storage, and canonical smoke graphs."
+      },
+      "version": "0.2.7",
+      "author": "luodaoyi",
+      "komari": ">=1.6.0",
+      "url": "https://github.com/luodaoyi/komari-plugin-smokeping",
+      "download": "https://github.com/luodaoyi/komari-plugin-smokeping/releases/download/v0.2.7/smokeping-0.2.7.zip",
+      "sha256": "01ad1bbb109831593d356d2dc874df7972eb5bcef384109363c1c0785e29460a",
+      "category": "monitoring"
     },
     {
       "name": "Tailscale 管理",
