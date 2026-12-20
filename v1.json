@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-05T20:55:59.143Z",
+  "updated_at": "2026-12-10T16:22:24.393Z",
   "plugins": [
     {
       "name": "自定义后台路径",
@@ -423,6 +423,24 @@
       "url": "https://github.com/TomChian/Komari-Location-Override",
       "download": "https://github.com/TomChian/Komari-Location-Override/releases/download/1.1.5/komari-override-location-v1.1.5.zip",
       "sha256": "fa893d862d486b7eeef1b15bc7d2034e4c53c8b6df1b44e8e32480ac095b0660"
+    },
+    {
+      "name": {
+        "zh-CN": "Server酱 MAX 通知",
+        "en": "ServerChan MAX Notifier"
+      },
+      "short": "serverchan-max",
+      "description": {
+        "zh-CN": "使用 Server酱 MAX 的 /v1/send 接口作为 Komari 通知渠道，支持标签、摘要、失败重试与限流退避。",
+        "en": "Delivers Komari notifications through ServerChan MAX (/v1/send) with tags, summaries, retries and rate-limit backoff."
+      },
+      "version": "1.0.1",
+      "author": "JLHan",
+      "komari": ">=1.4.0",
+      "url": "https://github.com/hn1318/komari-plugin-ServerMax",
+      "download": "https://github.com/hn1318/komari-plugin-ServerMax/releases/download/v1.0.1/serverchan-max.zip",
+      "sha256": "57d058e3dff25d827dd73c6f14109d8d15d1468da9bae60d7c2cef1dd6dae549",
+      "category": "notification"
     },
     {
       "name": {
