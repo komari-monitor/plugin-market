@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-10T16:22:24.393Z",
+  "updated_at": "2026-12-20T06:21:39.419Z",
   "plugins": [
     {
       "name": "自定义后台路径",
@@ -337,6 +337,26 @@
       "download": "https://github.com/overspread/komari-traffic-pool/releases/download/v1.0.0/komari-traffic-pool.zip",
       "sha256": "7db46fe2637819b583b8fc8f876502dc823f398711363eb31e37c978f3a99077",
       "category": "monitoring"
+    },
+    {
+      "name": {
+        "zh_CN": "WxPusher 通知",
+        "zh_TW": "WxPusher 通知",
+        "en": "WxPusher Notifications"
+      },
+      "short": "komari-wxpusher",
+      "description": {
+        "zh_CN": "使用一个极简推送令牌接收 Komari 告警和恢复通知。",
+        "zh_TW": "使用一個極簡推送權杖接收 Komari 告警和恢復通知。",
+        "en": "Receive Komari alerts and recovery notices using one WxPusher Simple Push Token."
+      },
+      "version": "1.0.0",
+      "author": "WxPusher",
+      "komari": ">=1.6.0",
+      "url": "https://github.com/cicdworker/komari-wxpusher",
+      "download": "https://github.com/cicdworker/komari-wxpusher/releases/download/v1.0.0/komari-wxpusher.zip",
+      "sha256": "e3336c76ce405593f64af703ef1fd4fd59f6328f21d552b0bd453f5fe3562cfe",
+      "category": "notification"
     },
     {
       "name": {
