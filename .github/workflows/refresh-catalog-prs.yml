@@ -1,0 +1,62 @@
+name: Refresh Catalog PRs
+
+on:
+  push:
+    branches: [main]
+    paths: [v1.json, .github/workflows/refresh-catalog-prs.yml]
+  schedule:
+    - cron: '13 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: refresh-catalog-prs
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const repo = context.repo;
+            const base = context.payload.repository.default_branch;
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              ...repo, state: "open", base, per_page: 100,
+            });
+            // Ignore unrelated main changes when deciding whether to rebuild.
+            const { data: [catalog] } = await github.rest.repos.listCommits({
+              ...repo, sha: base, path: "v1.json", per_page: 1,
+            });
+            for (const pr of pulls) {
+              if (pr.head.repo?.full_name !== context.payload.repository.full_name ||
+                  pr.user.login !== "github-actions[bot]") continue;
+              const submission = /^bot\/plugin-submission-(\d+)$/.exec(pr.head.ref);
+              if (!submission && pr.head.ref !== "bot/update-plugin-releases") continue;
+              try {
+                const { data } = await github.rest.repos.compareCommitsWithBasehead({
+                  ...repo, basehead: catalog.sha + "..." + pr.head.sha, per_page: 1,
+                });
+                if (data.behind_by === 0) continue;
+                if (submission) {
+                  const { data: issue } = await github.rest.issues.get({
+                    ...repo, issue_number: Number(submission[1]),
+                  });
+                  if (issue.state !== "open") continue;
+                }
+                await github.rest.actions.createWorkflowDispatch({
+                  ...repo, ref: base,
+                  workflow_id: submission ? "process-plugin-submission.yml" : "update-plugin-releases.yml",
+                  inputs: submission ? { issue_number: submission[1] } : {},
+                });
+                core.info("Queued refresh for PR #" + pr.number);
+              } catch (error) {
+                core.setFailed("PR #" + pr.number + ": " + error.message);
+              }
+            }

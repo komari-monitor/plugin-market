@@ -26,7 +26,7 @@ jobs:
       contains(github.event.issue.body, '### 插件包下载地址 / Plugin package URL')
     runs-on: ubuntu-latest
     concurrency:
-      group: plugin-market-catalog-writes
+      group: plugin-submission-${{ github.event.issue.number || inputs.issue_number }}
       cancel-in-progress: false
     env:
       ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
