@@ -97,3 +97,9 @@ After a plugin submission or Release update creates a catalog PR, the `Review Pl
 - Variable `OPENAI_MODEL`：可选的 Codex 模型；未设置时使用 Codex 默认模型。
 
 Set the same secret and optional variables at the organization or repository level.
+
+## 审核反馈 / Review feedback
+
+上架 PR 的 AI 结论为“需要人工复核”或“阻止上架”时，机器人会将具体审核意见和完整报告链接同步到原投稿 Issue。投稿人可直接回复说明或修订版本。重复审核更新同一条反馈，后续结论为“可接受”时更新已有反馈。首次通过、审核未完成和无对应投稿的批量更新均不新发 Issue 评论。
+
+Reviews marked for manual review or blocking are mirrored to the original open submission issue with a link to the PR report. Rechecks update one bot comment, including when the verdict changes to acceptable. First-time passes, incomplete reviews and batch release PRs do not create issue comments.

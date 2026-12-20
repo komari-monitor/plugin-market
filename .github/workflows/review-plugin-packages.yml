@@ -13,10 +13,21 @@ permissions:
   issues: write
   pull-requests: write
 
+concurrency:
+  group: plugin-review-${{ inputs.pull_request_number }}
+  cancel-in-progress: true
+
 jobs:
   review:
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          persist-credentials: false
+
       - name: Load bot pull request
         id: pull-request
         uses: actions/github-script@v7
@@ -29,18 +40,11 @@ jobs:
               repo: context.repo.repo,
               pull_number: Number(process.env.PULL_REQUEST_NUMBER),
             });
-            const allowedBranch = /^bot\/(plugin-submission-\d+|update-plugin-releases)$/.test(pull.data.head.ref);
-            if (pull.data.head.repo?.full_name !== context.repo.owner + "/" + context.repo.repo || !allowedBranch) {
-              throw new Error("AI package review only accepts bot-generated catalog pull requests");
-            }
+            const { checkPull } = require("./scripts/review-comments.cjs");
+            checkPull(pull.data, context.payload.repository);
             core.setOutput("number", String(pull.data.number));
             core.setOutput("base_sha", pull.data.base.sha);
             core.setOutput("head_sha", pull.data.head.sha);
-
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.repository.default_branch }}
-          fetch-depth: 0
 
       - name: Fetch bot pull request revision
         run: git fetch --no-tags origin "${{ steps.pull-request.outputs.head_sha }}"
@@ -80,7 +84,7 @@ jobs:
         id: review
         if: steps.prepare.outcome == 'success' && steps.openai.outputs.enabled == 'true'
         continue-on-error: true
-        uses: openai/codex-action@v1
+        uses: openai/codex-action@72a8252ca7bc8723ad872daa57b92783c378dc11 # v1
         with:
           openai-api-key: ${{ secrets.OPENAI_API_KEY }}
           responses-api-endpoint: ${{ steps.endpoint.outputs.endpoint }}
@@ -93,10 +97,11 @@ jobs:
           allow-bots: true
 
       - name: Post AI review
-        if: always() && steps.openai.outputs.enabled == 'true'
+        if: ${{ !cancelled() && steps.openai.outputs.enabled == 'true' }}
         uses: actions/github-script@v7
         env:
           PULL_REQUEST_NUMBER: ${{ steps.pull-request.outputs.number }}
+          HEAD_SHA: ${{ steps.pull-request.outputs.head_sha }}
           PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
           REVIEW_OUTCOME: ${{ steps.review.outcome }}
           REVIEW_PATH: ${{ runner.temp }}/plugin-package-ai-review.md
@@ -140,8 +145,9 @@ jobs:
             };
             let review = parseReview(reviewText);
             if (!review && /阻止上架|需要人工复核|可接受/.test(reviewText)) review = reviewText;
+            const { publish, reviewMarker } = require("./scripts/review-comments.cjs");
             const body = [
-              "<!-- plugin-ai-package-review -->",
+              reviewMarker,
               "## AI 锐评与安全审核 / AI package review",
               "",
               review
@@ -151,27 +157,6 @@ jobs:
               "AI 审核仅供人工决策参考，目录的确定性校验结果仍为准。 / AI review is advisory; deterministic catalog checks remain authoritative.",
             ].join("\n");
             const issueNumber = Number(process.env.PULL_REQUEST_NUMBER);
-            const comments = await github.paginate(github.rest.issues.listComments, {
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: issueNumber,
-              per_page: 100,
-            });
-            const existing = [...comments].reverse().find((comment) =>
-              comment.user?.type === "Bot" && comment.body?.includes("<!-- plugin-ai-package-review -->"),
-            );
-            if (existing) {
-              await github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: existing.id,
-                body,
-              });
-            } else {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: issueNumber,
-                body,
-              });
-            }
+            const completed = process.env.PREPARE_OUTCOME === "success" && process.env.REVIEW_OUTCOME === "success";
+            const posted = await publish(github, context, issueNumber, process.env.HEAD_SHA, body, completed ? review : "");
+            if (!posted) core.info("PR closed or updated. Skipped stale review.");
