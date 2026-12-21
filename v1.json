@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-20T06:33:49.721Z",
+  "updated_at": "2026-12-21T06:22:52.032Z",
   "plugins": [
     {
       "name": "自定义后台路径",
@@ -540,12 +540,12 @@
         "zh-CN": "对齐原版 SmokePing 的 20 连发延迟抖动与丢包监控：支持 ICMPv4/ICMPv6/TCP/HTTP 突发采样、3h/30h/10d/400d 多级 RRA 归档与经典烟雾图可视化。",
         "en": "SmokePing-compatible latency & packet loss monitor for Komari: 20-ping burst probing, multi-tier 400-day RRA storage, and canonical smoke graphs."
       },
-      "version": "0.5.22",
+      "version": "0.5.28",
       "author": "luodaoyi",
       "komari": ">=1.6.0",
       "url": "https://github.com/luodaoyi/komari-plugin-smokeping",
-      "download": "https://github.com/luodaoyi/komari-plugin-smokeping/releases/download/v0.5.22/smokeping-0.5.22.zip",
-      "sha256": "8d66c4dd879f6c9e1549b9ade244a843a3f551f85ea418ed441581a47b7eaee8",
+      "download": "https://github.com/luodaoyi/komari-plugin-smokeping/releases/download/v0.5.28/smokeping-0.5.28.zip",
+      "sha256": "9cf7e3f87c1331b0fde85e786c180283c3d26f76db0a1121f03129fbd165a1e2",
       "category": "monitoring"
     },
     {
