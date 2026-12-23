@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-22T01:01:29.390Z",
+  "updated_at": "2026-12-23T06:34:46.305Z",
   "plugins": [
     {
       "name": "自定义后台路径",
@@ -276,12 +276,12 @@
         "zh_CN": "基于多目标 TCP 探测检测服务器疑似被墙状态，支持双向严格模式、恢复通知、IP 脱敏和管理总览。",
         "en": "Detect suspected server blocking with multi-target TCP probes, bidirectional strict mode, recovery notifications, IP masking, and an admin overview."
       },
-      "version": "0.1.9",
+      "version": "0.2.0",
       "author": "Connor",
       "komari": ">=1.6.1",
       "url": "https://github.com/Connor3773/Komari_GFW",
-      "download": "https://github.com/Connor3773/Komari_GFW/releases/download/v0.1.9/komari-gfw-0.1.9.zip",
-      "sha256": "51f9724a35de0ec23a8b905c68c2b5b687696ff7a2e0472c776c1e200531f798",
+      "download": "https://github.com/Connor3773/Komari_GFW/releases/download/v0.2.0/komari-gfw-0.2.0.zip",
+      "sha256": "211dc6762fc795a7456b16985c520e06cbcd7a8dd99331ae0e5c0c22ade42e7a",
       "category": "monitoring"
     },
     {
