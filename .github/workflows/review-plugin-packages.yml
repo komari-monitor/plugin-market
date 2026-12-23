@@ -21,6 +21,10 @@ jobs:
   review:
     if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    outputs:
+      number: ${{ steps.pull-request.outputs.number }}
+      head_sha: ${{ steps.pull-request.outputs.head_sha }}
+      auto_merge: ${{ steps.post.outputs.auto_merge }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,6 +49,7 @@ jobs:
             core.setOutput("number", String(pull.data.number));
             core.setOutput("base_sha", pull.data.base.sha);
             core.setOutput("head_sha", pull.data.head.sha);
+            core.setOutput("is_release_update", pull.data.head.ref === "bot/update-plugin-releases" ? "true" : "false");
 
       - name: Fetch bot pull request revision
         run: git fetch --no-tags origin "${{ steps.pull-request.outputs.head_sha }}"
@@ -97,11 +102,13 @@ jobs:
           allow-bots: true
 
       - name: Post AI review
+        id: post
         if: ${{ !cancelled() && steps.openai.outputs.enabled == 'true' }}
         uses: actions/github-script@v7
         env:
           PULL_REQUEST_NUMBER: ${{ steps.pull-request.outputs.number }}
           HEAD_SHA: ${{ steps.pull-request.outputs.head_sha }}
+          IS_RELEASE_UPDATE: ${{ steps.pull-request.outputs.is_release_update }}
           PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
           REVIEW_OUTCOME: ${{ steps.review.outcome }}
           REVIEW_PATH: ${{ runner.temp }}/plugin-package-ai-review.md
@@ -143,9 +150,10 @@ jobs:
               } catch {}
               return "";
             };
-            let review = parseReview(reviewText);
+            const structuredReview = parseReview(reviewText);
+            let review = structuredReview;
             if (!review && /阻止上架|需要人工复核|可接受/.test(reviewText)) review = reviewText;
-            const { publish, reviewMarker } = require("./scripts/review-comments.cjs");
+            const { publish, reviewMarker, allAcceptable } = require("./scripts/review-comments.cjs");
             const body = [
               reviewMarker,
               "## AI 锐评与安全审核 / AI package review",
@@ -160,3 +168,43 @@ jobs:
             const completed = process.env.PREPARE_OUTCOME === "success" && process.env.REVIEW_OUTCOME === "success";
             const posted = await publish(github, context, issueNumber, process.env.HEAD_SHA, body, completed ? review : "");
             if (!posted) core.info("PR closed or updated. Skipped stale review.");
+            const targetsPath = ".ai-review/review-targets.json";
+            const targets = fs.existsSync(targetsPath)
+              ? JSON.parse(fs.readFileSync(targetsPath, "utf8")).targets
+              : [];
+            const autoMerge = Boolean(
+              posted && completed &&
+              process.env.IS_RELEASE_UPDATE === "true" &&
+              structuredReview &&
+              allAcceptable(structuredReview, targets)
+            );
+            core.setOutput("auto_merge", autoMerge ? "true" : "false");
+
+  auto-merge:
+    needs: review
+    if: needs.review.outputs.auto_merge == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Merge approved release update PR
+        uses: actions/github-script@v7
+        env:
+          PULL_REQUEST_NUMBER: ${{ needs.review.outputs.number }}
+          HEAD_SHA: ${{ needs.review.outputs.head_sha }}
+        with:
+          script: |
+            const { mergeReleaseUpdate } = require("./scripts/review-comments.cjs");
+            const result = await mergeReleaseUpdate(
+              github, context, Number(process.env.PULL_REQUEST_NUMBER), process.env.HEAD_SHA,
+            );
+            if (result.merged) {
+              core.info(`Auto-merged release update PR #${process.env.PULL_REQUEST_NUMBER} (${result.sha})`);
+            } else {
+              core.warning(`Skipped auto-merge for PR #${process.env.PULL_REQUEST_NUMBER}: ${result.reason}`);
+            }

@@ -1,6 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { feedback, publish, reviewMarker } = require("../scripts/review-comments.cjs");
+const { feedback, publish, reviewMarker, allAcceptable, mergeReleaseUpdate } = require("../scripts/review-comments.cjs");
 
 const kind = "plugin";
 const bot = { login: "github-actions[bot]" };
@@ -121,4 +121,79 @@ test("ignore copied markers and reject untrusted PRs", async () => {
   assert.doesNotMatch(comments[71][0].body, /需要人工复核/);
   pull.head.repo = { full_name: "fork/market" };
   await assert.rejects(send(text));
+});
+
+test("allAcceptable requires every target to pass with matching versions", () => {
+  const one = [{ short: "demo", version: "1.0.0" }];
+  const two = [{ short: "a", version: "1.0.0" }, { short: "b", version: "2.0.0" }];
+  assert.equal(allAcceptable("### 🟢 可接受 · Demo `1.0.0`\n\n**审核意见**\n\n通过。", one), true);
+  assert.equal(
+    allAcceptable("### 🟢 可接受 · 甲 `1.0.0`\n\n### 🟢 可接受 · 乙 `2.0.0`", two),
+    true,
+  );
+  assert.equal(allAcceptable("### 🟢 可接受 · 甲 `1.0.0`", two), false);
+  assert.equal(
+    allAcceptable("### 🟢 可接受 · 甲 `1.0.0`\n\n### 🟡 需要人工复核 · 乙 `2.0.0`", two),
+    false,
+  );
+  assert.equal(allAcceptable("### 🔴 可接受 · Demo `1.0.0`", one), false);
+  assert.equal(allAcceptable("### 🟢 可接受 · Demo `1.0.1`", one), false);
+  assert.equal(allAcceptable("可接受", one), false);
+  assert.equal(allAcceptable("### 🟢 可接受 · Demo `1.0.0`", []), false);
+});
+
+test("mergeReleaseUpdate squash-merges only eligible release update PRs", async () => {
+  const makeFixture = (overrides = {}) => {
+    const pull = {
+      user: bot,
+      state: "open",
+      draft: false,
+      base: { ref: "main" },
+      head: { sha: "current", ref: "bot/update-" + kind + "-releases", repo: repository },
+      ...overrides.pull,
+    };
+    const files = overrides.files ?? [{ filename: "v1.json", status: "modified" }];
+    const merges = [];
+    const github = {
+      rest: {
+        pulls: {
+          get: () => ({ data: pull }),
+          listFiles() {},
+          merge: (params) => {
+            merges.push(params);
+            if (overrides.mergeError) throw overrides.mergeError;
+            return { data: { merged: true, sha: "merged-sha" } };
+          },
+        },
+      },
+      paginate: () => files,
+    };
+    return { github, pull, merges };
+  };
+
+  const ok = makeFixture();
+  assert.deepEqual(await mergeReleaseUpdate(ok.github, context, 99, "current"), { merged: true, sha: "merged-sha" });
+  assert.deepEqual(ok.merges, [{ owner: "org", repo: "market", pull_number: 99, sha: "current", merge_method: "squash" }]);
+
+  const submission = makeFixture({ pull: { head: { sha: "current", ref: "bot/" + kind + "-submission-7", repo: repository } } });
+  assert.equal((await mergeReleaseUpdate(submission.github, context, 99, "current")).merged, false);
+  assert.equal(submission.merges.length, 0);
+
+  const stale = makeFixture();
+  assert.equal((await mergeReleaseUpdate(stale.github, context, 99, "old")).merged, false);
+  assert.equal(stale.merges.length, 0);
+
+  const draft = makeFixture({ pull: { draft: true } });
+  assert.equal((await mergeReleaseUpdate(draft.github, context, 99, "current")).merged, false);
+  assert.equal(draft.merges.length, 0);
+
+  const extraFile = makeFixture({ files: [{ filename: "v1.json", status: "modified" }, { filename: "README.md", status: "modified" }] });
+  assert.equal((await mergeReleaseUpdate(extraFile.github, context, 99, "current")).merged, false);
+  assert.equal(extraFile.merges.length, 0);
+
+  const conflict = makeFixture({ mergeError: Object.assign(new Error("Merge conflict"), { status: 405 }) });
+  assert.deepEqual(await mergeReleaseUpdate(conflict.github, context, 99, "current"), { merged: false, reason: "Merge conflict" });
+
+  const forbidden = makeFixture({ mergeError: Object.assign(new Error("Forbidden"), { status: 403 }) });
+  await assert.rejects(mergeReleaseUpdate(forbidden.github, context, 99, "current"));
 });

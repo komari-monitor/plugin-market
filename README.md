@@ -86,9 +86,9 @@ The existing Release update workflow runs every six hours. It only processes cat
 
 ## AI 插件包审核 / AI Package Review
 
-提交插件或检测到 Release 更新后，目录 PR 会自动派发 `Review Plugin Packages` 工作流。该工作流重新下载变更插件包、核对目录中的 SHA-256，然后通过 `openai/codex-action` 让 Codex 直接读取 ZIP 内的完整源码与 manifest，并把中文审核意见更新到 PR 评论中。它不会执行插件代码，也不会自动合并或拒绝 PR；现有的确定性校验仍是上架流程的依据。
+提交插件或检测到 Release 更新后，目录 PR 会自动派发 `Review Plugin Packages` 工作流。该工作流重新下载变更插件包、核对目录中的 SHA-256，然后通过 `openai/codex-action` 让 Codex 直接读取 ZIP 内的完整源码与 manifest，并把中文审核意见更新到 PR 评论中。它不会执行插件代码。对于自动更新 PR（`bot/update-plugin-releases`），若所有变更插件的结构化审核结论均为“可接受”且仅修改 `v1.json`，工作流会自动以 Squash 方式合并；投稿 PR 及非“可接受”结果不会自动合并或拒绝。现有的确定性校验仍是上架流程的依据。
 
-After a plugin submission or Release update creates a catalog PR, the `Review Plugin Packages` workflow downloads the changed packages again, checks their catalog SHA-256 values, and runs Codex through `openai/codex-action` so it can inspect the complete source and manifests inside the ZIPs. It posts a Chinese review comment to the PR. It never executes plugin code and does not automatically merge or reject a PR; existing deterministic validation remains authoritative.
+After a plugin submission or Release update creates a catalog PR, the `Review Plugin Packages` workflow downloads the changed packages again, checks their catalog SHA-256 values, and runs Codex through `openai/codex-action` so it can inspect the complete source and manifests inside the ZIPs. It posts a Chinese review comment to the PR. It never executes plugin code. Release update PRs (`bot/update-plugin-releases`) are automatically squash-merged only when every changed plugin receives a structured `🟢 可接受` verdict and only `v1.json` is modified; submission PRs and non-passing reviews are never auto-merged or rejected. Existing deterministic validation remains authoritative.
 
 在组织或仓库设置中配置以下值：
 
