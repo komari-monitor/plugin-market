@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-23T06:34:46.305Z",
+  "updated_at": "2026-12-24T06:45:49.694Z",
   "plugins": [
     {
       "name": "自定义后台路径",
@@ -439,12 +439,12 @@
         "zh_CN": "以机器为中心管理 OneBox 代理节点，通过三步向导安装协议，并发布受令牌保护的 Mihomo、sing-box 与多客户端订阅。",
         "en": "Manage OneBox proxy nodes by machine, install protocols with a three-step wizard, and publish token-protected Mihomo, sing-box, and converted subscriptions."
       },
-      "version": "1.3.5",
+      "version": "1.4.0",
       "author": "ajax",
       "komari": ">=1.4.3",
       "url": "https://github.com/liuarui/komari-plugin-kns",
-      "download": "https://github.com/liuarui/komari-plugin-kns/releases/download/v1.3.5/onebox-bridge.zip",
-      "sha256": "e54ae194b08a963d533507496a1cac67866b380f2ad298f6424c3143a73bd27c",
+      "download": "https://github.com/liuarui/komari-plugin-kns/releases/download/v1.4.0/onebox-bridge.zip",
+      "sha256": "e83b76d59fdff0bfb6c0c803f11c14ab6960da53b94e89efb4f3261a0f030a09",
       "category": "network"
     },
     {
