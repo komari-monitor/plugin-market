@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T06:45:49.694Z",
+  "updated_at": "2026-12-26T13:47:57.162Z",
   "plugins": [
     {
       "name": "自定义后台路径",
@@ -244,12 +244,12 @@
         "zh_CN": "对于安装了开源项目 IP-Quality-Archive 的 VPS，通过 Komari 通知渠道发送 IP 质量的告警通知。",
         "en": "Sends IP quality alert notifications via Komari notification channels for VPS nodes with the open-source project IP-Quality-Archive installed."
       },
-      "version": "0.3.1",
+      "version": "0.4.0",
       "author": "Chen017",
       "komari": ">=1.4.3",
       "url": "https://github.com/Chen017/komari-plugin-ipqa-alert-report",
-      "download": "https://github.com/Chen017/komari-plugin-ipqa-alert-report/releases/download/v0.3.1/ipqa-alert-report.zip",
-      "sha256": "0e34d58710cc464d98aabbee43fe1e04cef46c637321edd4d7e001a03511ed93"
+      "download": "https://github.com/Chen017/komari-plugin-ipqa-alert-report/releases/download/v0.4.0/ipqa-alert-report.zip",
+      "sha256": "40c2f45907644c063dcb7ebcd87afa45793e1412174a686313809209e1df69d5"
     },
     {
       "name": {
