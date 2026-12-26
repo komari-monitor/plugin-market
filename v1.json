@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-24T06:45:49.694Z",
+  "updated_at": "2026-12-26T05:30:31.474Z",
   "plugins": [
     {
       "name": "自定义后台路径",
@@ -461,6 +461,21 @@
       "url": "https://github.com/TomChian/Komari-Location-Override",
       "download": "https://github.com/TomChian/Komari-Location-Override/releases/download/1.1.5/komari-override-location-v1.1.5.zip",
       "sha256": "fa893d862d486b7eeef1b15bc7d2034e4c53c8b6df1b44e8e32480ac095b0660"
+    },
+    {
+      "name": "Komari PatchKit",
+      "short": "patchkit",
+      "description": {
+        "zh_CN": "定时检查 Linux 软件包更新，管理 APT/DNF 升级，查看待重启服务。",
+        "en": "Schedule Linux package update checks, manage APT/DNF upgrades, and see which services need restarting."
+      },
+      "version": "0.1.14",
+      "author": "hanzec",
+      "komari": ">=1.7.0",
+      "url": "https://github.com/hanzec/Komari-Plugin-PatchKit",
+      "download": "https://github.com/hanzec/Komari-Plugin-PatchKit/releases/download/v0.1.14/komari-plugin-patchkit.zip",
+      "sha256": "93fdee43ea0ae6e35627e4b41fcf85c3b7c95d35a5fbf12db6e8037d702c80a0",
+      "category": "integration"
     },
     {
       "name": {
