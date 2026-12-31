@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-26T18:05:35.573Z",
+  "updated_at": "2026-12-31T07:25:20.687Z",
   "plugins": [
     {
       "name": "自定义后台路径",
@@ -368,12 +368,12 @@
         "zh_TW": "使用一個極簡推送權杖接收 Komari 告警和恢復通知。",
         "en": "Receive Komari alerts and recovery notices using one WxPusher Simple Push Token."
       },
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "WxPusher",
       "komari": ">=1.6.0",
       "url": "https://github.com/cicdworker/komari-wxpusher",
-      "download": "https://github.com/cicdworker/komari-wxpusher/releases/download/v1.0.0/komari-wxpusher.zip",
-      "sha256": "e3336c76ce405593f64af703ef1fd4fd59f6328f21d552b0bd453f5fe3562cfe",
+      "download": "https://github.com/cicdworker/komari-wxpusher/releases/download/v1.1.0/komari-wxpusher.zip",
+      "sha256": "e04cef0f3fb221897652742e3e8ea14c28fee203e011ecfff0d7914d4ae14401",
       "category": "notification"
     },
     {
