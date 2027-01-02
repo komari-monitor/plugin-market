@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-31T07:25:20.687Z",
+  "updated_at": "2027-01-02T10:31:35.916Z",
   "plugins": [
     {
       "name": "自定义后台路径",
@@ -265,6 +265,18 @@
       "download": "https://github.com/zhfk/komari-usage-report-plugins/releases/download/v0.1.0/komari-daily-weekly-reports-0.1.0.zip",
       "sha256": "c94d48d47fbf3e4ef3f3e1b6376ac2901e69f3961b6baef0bf524db4b425c826",
       "category": "monitoring"
+    },
+    {
+      "name": "DNSync",
+      "short": "komari-dnsync",
+      "description": "使用 Cloudflare 邮箱和 Global API Key，将 Komari 服务器 IP 定时同步到多个域名。",
+      "version": "1.0.2",
+      "author": "imrelax",
+      "komari": "",
+      "url": "https://github.com/imrelax/komari-dnsync",
+      "download": "https://github.com/imrelax/komari-dnsync/releases/download/v1.0.2/komari-dnsync-1.0.2.zip",
+      "sha256": "c1d5e929b4103ec424c101bf8cc3aa9e3383b7580e967763ed59f9ad3e689dbe",
+      "category": "network"
     },
     {
       "name": {
